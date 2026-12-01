@@ -1,0 +1,254 @@
+{
+  "id": 3,
+  "title": "The Hidden Directory",
+  "difficulty": "Medium",
+  "shortSummary": "Claire's forum post mentioned an unindexed directory on /srv/nexus. Navigate the virtual filesystem, decode hex/base64 clues, inspect metadata, and unlock the encrypted manifest.",
+  "intro": "CHAPTER 3 // THE HIDDEN DIRECTORY\n\nIn the internal forum, Claire Bennett asked why an unindexed staging directory remained mounted on /srv/nexus.\n\nOpen the Virtual File Explorer or Forensic Terminal to explore /srv/nexus. Reveal hidden files, inspect file timestamps and the suspicious schematic image, decode the hidden notes, and decrypt the locked manifest.",
+  "conclusion": "Breakthrough: You decoded the steganographic changelog (SILENTNODE), unlocked manifest.enc.txt, and uncovered the existence of PROJECT ECHO.\n\nEven more disturbing: echo_node_diagram.png was modified on December 3, 2009—nearly three weeks AFTER NEXUS SYSTEMS officially shut down.\n\nThe decrypted manifest points to /srv/nexus/projects/echo. Proceed to Chapter 4 to examine Project Echo's code and logs.",
+  "objectives": [
+    {
+      "id": "ch3_obj_hidden_dir",
+      "label": "Locate the hidden directory /srv/nexus/.echo_staging",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch3_project_files" }
+    },
+    {
+      "id": "ch3_obj_records",
+      "label": "Inspect hidden employee purge records (archived_staff_diff.csv)",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch3_hidden_records" }
+    },
+    {
+      "id": "ch3_obj_config",
+      "label": "Inspect archived proxy routing configuration (proxy_routing.conf)",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch3_config" }
+    },
+    {
+      "id": "ch3_obj_image",
+      "label": "Examine the suspicious schematic image and its post-shutdown timestamp",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch3_image" }
+    },
+    {
+      "id": "ch3_obj_unlock",
+      "label": "Decode the steganography clue and unlock manifest.enc.txt",
+      "trigger": { "type": "unlock_file", "target": "/srv/nexus/.echo_staging/manifest.enc.txt" }
+    },
+    {
+      "id": "ch3_obj_deduce",
+      "label": "Identify the secret project name in Case Deduction",
+      "trigger": { "type": "solve_puzzle", "target": "ch3_project" }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_ch3_project_files",
+      "title": "Hidden Staging Changelog",
+      "category": "FILES",
+      "timestamp": "2009-11-11 23:40",
+      "summary": "changelog_final.txt inside /srv/nexus/.echo_staging contains a 10-line acrostic message.",
+      "details": "Taking the first letter of each line in changelog_final.txt spells the decryption passphrase: SILENTNODE."
+    },
+    {
+      "id": "ev_ch3_hidden_records",
+      "title": "Hidden Staff Removal Diff",
+      "category": "RECORDS",
+      "timestamp": "2009-11-10 00:02",
+      "summary": "archived_staff_diff.csv shows martin_09 was manually purged at 00:02 on Nov 10.",
+      "details": "Purge operator recorded as v.krell with override flag FORCE_REMOVE_PROFILE=true."
+    },
+    {
+      "id": "ev_ch3_config",
+      "title": "Archived Proxy Config",
+      "category": "CONFIG",
+      "timestamp": "2009-11-14 23:51",
+      "summary": "proxy_routing.conf keeps internal port 8443 open to relay-04 despite public shutdown.",
+      "details": "Upstream route: 10.44.0.9:8443 -> echo-relay-04.local (KEEPALIVE=1)."
+    },
+    {
+      "id": "ev_ch3_image",
+      "title": "Suspicious Topology Image",
+      "category": "IMAGE",
+      "timestamp": "2009-12-03 03:18",
+      "summary": "echo_node_diagram.png was modified Dec 3, 2009 (after shutdown) and embeds hex for PROJECT ECHO.",
+      "details": "EXIF Comment: 'v.krell // keepalive_cron'. Embedded hex watermark: 50 52 4f 4a 45 43 54 20 45 43 48 4f (PROJECT ECHO)."
+    },
+    {
+      "id": "ev_ch3_decoded_note",
+      "title": "Decrypted Project Manifest",
+      "category": "SECRET",
+      "timestamp": "2009-11-09 20:15",
+      "summary": "manifest.enc.txt (unlocked with SILENTNODE) confirms the secret codename PROJECT ECHO.",
+      "details": "Project Codename: PROJECT ECHO. Lead Architect (v1): Martin Hayes. Unconsented Amendment Owner: Executive Override."
+    },
+    {
+      "id": "ev_ch3_bonus_keyfile",
+      "title": "Bonus: Canary Backup Key",
+      "category": "BONUS",
+      "bonus": true,
+      "timestamp": "2009-11-09 21:35",
+      "summary": "Hidden dotfile .martin_backup.key inside .echo_staging links Martin and Claire's canary key.",
+      "details": "Key ID: CANARY-09-MC. Note: 'Claire holds the second half of the verification salt for Node-04.'"
+    }
+  ],
+  "evidenceConnections": [
+    {
+      "from": "ev_ch3_image",
+      "to": "ev_ch3_config",
+      "label": "Post-Shutdown Relay",
+      "insight": "The Dec 3 diagram timestamp matches the active 8443 proxy tunnel in proxy_routing.conf."
+    },
+    {
+      "from": "ev_ch3_project_files",
+      "to": "ev_ch3_decoded_note",
+      "label": "SILENTNODE -> Manifest",
+      "insight": "The acrostic passphrase from changelog_final.txt decrypted the PROJECT ECHO manifest."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "ch3_project",
+      "isFinal": true,
+      "type": "text",
+      "prompt": "Final Deduction: What is the name of the secret project revealed in the hidden directory?",
+      "placeholder": "e.g., PROJECT ...",
+      "acceptedAnswers": ["PROJECT ECHO", "Echo", "Project Echo"],
+      "successMessage": "Confirmed: PROJECT ECHO was staged inside /srv/nexus/.echo_staging and kept alive after shutdown.",
+      "errorMessage": "Decode router_dump.hex or unlock manifest.enc.txt using the clue in dev_note.b64 and changelog_final.txt.",
+      "hints": [
+        "Enable 'Hidden Files' in File Explorer (or run 'ls -la /srv/nexus' in Terminal) to find .echo_staging.",
+        "Decode the Base64 string in dev_note.b64 (using the Notebook's Forensic Decoder tab) to learn how to get the passphrase from changelog_final.txt.",
+        "Take the first letter of all 10 lines in changelog_final.txt (SILENTNODE) to unlock manifest.enc.txt, or decode the hex in router_dump.hex."
+      ]
+    }
+  ],
+  "filesystem": {
+    "srv": {
+      "type": "dir",
+      "name": "srv",
+      "children": {
+        "nexus": {
+          "type": "dir",
+          "name": "nexus",
+          "children": {
+            "README_INDEX.txt": {
+              "type": "file",
+              "name": "README_INDEX.txt",
+              "kind": "text",
+              "size": "280 B",
+              "owner": "v.krell",
+              "permissions": "-rw-r--r--",
+              "modified": "2009-11-14 23:55",
+              "content": "NEXUS ARCHIVE ROOT\nAll active services terminated 2009-11-14.\nPublic web files stored in /srv/nexus/public_html.\nNo further directories indexed."
+            },
+            ".echo_staging": {
+              "type": "dir",
+              "name": ".echo_staging",
+              "permissions": "drwxr-x---",
+              "owner": "v.krell",
+              "modified": "2009-12-03 03:18",
+              "children": {
+                "router_dump.hex": {
+                  "type": "file",
+                  "name": "router_dump.hex",
+                  "kind": "text",
+                  "size": "196 B",
+                  "owner": "v.krell",
+                  "permissions": "-rw-r-----",
+                  "modified": "2009-11-18 02:11",
+                  "content": "# CAPTURED PACKET HEADER (HEX)\n50 52 4f 4a 45 43 54 20 45 43 48 4f\n\n# MOUNT REFERENCE (HEX)\n2f 73 72 76 2f 6e 65 78 75 73 2f 2e 65 63 68 6f 5f 73 74 61 67 69 6e 67"
+                },
+                "dev_note.b64": {
+                  "type": "file",
+                  "name": "dev_note.b64",
+                  "kind": "text",
+                  "size": "142 B",
+                  "owner": "martin_09",
+                  "permissions": "-rw-r--r--",
+                  "modified": "2009-11-09 21:05",
+                  "content": "UmVhZCBmaXJzdCBsZXR0ZXJzIG9mIGVhY2ggbGluZSBpbiBjaGFuZ2Vsb2dfZmluYWwudHh0IHRvIHVubG9jayBtYW5pZmVzdC5lbmMudHh0"
+                },
+                "changelog_final.txt": {
+                  "type": "file",
+                  "name": "changelog_final.txt",
+                  "kind": "text",
+                  "size": "512 B",
+                  "owner": "martin_09",
+                  "permissions": "-rw-r--r--",
+                  "modified": "2009-11-11 23:40",
+                  "autoEvidenceId": "ev_ch3_project_files",
+                  "evidenceId": "ev_ch3_project_files",
+                  "content": "System snapshots archived prior to migration\nIndexer disabled on internal proxy ports\nLegacy daemon migrated to off-book rack\nEncryption keys rotated by infrastructure lead\nNode telemetry rerouted outside primary subnet\nTimestamps preserved for compliance audit\nNetwork heartbeat interval reduced to 60s\nOutbound mirror verified on relay four\nDatabase snapshot checksums stored separately\nEndpoint cloaking enabled pending executive review"
+                },
+                "archived_staff_diff.csv": {
+                  "type": "file",
+                  "name": "archived_staff_diff.csv",
+                  "kind": "text",
+                  "size": "320 B",
+                  "owner": "v.krell",
+                  "permissions": "-rw-r-----",
+                  "modified": "2009-11-10 00:02",
+                  "autoEvidenceId": "ev_ch3_hidden_records",
+                  "evidenceId": "ev_ch3_hidden_records",
+                  "content": "timestamp,action,username,operator,flag\n2009-11-10T00:02:11Z,DELETE_PROFILE,martin_09,v.krell,FORCE_REMOVE_PROFILE=true\n2009-11-10T00:02:14Z,PURGE_MAILBOX_INDEX,martin_09,v.krell,PRESERVE_SHADOW_COPY=true"
+                },
+                "proxy_routing.conf": {
+                  "type": "file",
+                  "name": "proxy_routing.conf",
+                  "kind": "code",
+                  "size": "290 B",
+                  "owner": "v.krell",
+                  "permissions": "-rw-r-----",
+                  "modified": "2009-11-14 23:51",
+                  "autoEvidenceId": "ev_ch3_config",
+                  "evidenceId": "ev_ch3_config",
+                  "content": "# NEXUS INTERNAL PROXY\nlisten_port = 8443\npublic_web = disabled\nupstream_vault = 10.44.0.9:8443\ntarget_node = echo-relay-04.local\nkeepalive_post_shutdown = true\noperator = v.krell"
+                },
+                "echo_node_diagram.png": {
+                  "type": "file",
+                  "name": "echo_node_diagram.png",
+                  "kind": "image",
+                  "size": "48.2 KB",
+                  "owner": "v.krell",
+                  "permissions": "-rw-r--r--",
+                  "modified": "2009-12-03 03:18",
+                  "autoEvidenceId": "ev_ch3_image",
+                  "evidenceId": "ev_ch3_image",
+                  "imageHexNote": "50 52 4f 4a 45 43 54 20 45 43 48 4f",
+                  "imageOperatorNote": "v.krell // keepalive_cron",
+                  "imageComment": "Modified 2009-12-03 03:18 (19 days after closure!)",
+                  "metadataText": "EXIF Software: NexusDraw 1.2\nEXIF Author: v.krell\nFile Modified: 2009-12-03 03:18 UTC (POST-SHUTDOWN)\nEmbedded Hex String: 50 52 4f 4a 45 43 54 20 45 43 48 4f"
+                },
+                "manifest.enc.txt": {
+                  "type": "file",
+                  "name": "manifest.enc.txt",
+                  "kind": "text",
+                  "size": "460 B",
+                  "owner": "martin_09",
+                  "permissions": "-rw-------",
+                  "modified": "2009-11-09 20:15",
+                  "locked": true,
+                  "password": "SILENTNODE",
+                  "acceptedPasswords": ["SILENTNODE"],
+                  "unlockHint": "Decode dev_note.b64 and examine the first letter of each line in changelog_final.txt.",
+                  "evidenceId": "ev_ch3_decoded_note",
+                  "autoEvidenceId": "ev_ch3_decoded_note",
+                  "content": "=== DECRYPTED MANIFEST ===\nProject Name: PROJECT ECHO\nOriginal Purpose (v1): Opt-in preservation of digital conversations & institutional memory.\nStatus: Hijacked via October 2009 Executive Amendment.\nNext Investigation Path: /srv/nexus/projects/echo"
+                },
+                ".martin_backup.key": {
+                  "type": "file",
+                  "name": ".martin_backup.key",
+                  "kind": "text",
+                  "size": "188 B",
+                  "owner": "martin_09",
+                  "permissions": "-rw-------",
+                  "modified": "2009-11-09 21:35",
+                  "autoEvidenceId": "ev_ch3_bonus_keyfile",
+                  "evidenceId": "ev_ch3_bonus_keyfile",
+                  "content": "KEY_ID=CANARY-09-MC\nOWNERS=martin_09,c.bennett\nNOTE=Claire holds the second half of the verification salt for Node-04 if anything happens to me."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

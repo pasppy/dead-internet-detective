@@ -1,0 +1,301 @@
+{
+  "id": 4,
+  "title": "Project Echo",
+  "difficulty": "Medium to Hard",
+  "shortSummary": "PROJECT ECHO was supposedly terminated before closure. Inspect specifications, dev chat logs, daemon source code, and tampered deployment logs to expose both the authorizer and the secret operator.",
+  "intro": "CHAPTER 4 // PROJECT ECHO\n\nYou have uncovered /srv/nexus/projects/echo along with a recovered developer chat archive (archive.nexus-systems.local/devchat).\n\nPROJECT ECHO was originally designed by Martin Hayes to preserve opted-in digital conversations. Official memos claim it ended in November 2009—yet evidence suggests someone authorized an unconsented amendment and kept running the daemon afterward.\n\nCross-reference the specs, source code, config files, and deployment logs to answer both questions in Case Deduction.",
+  "conclusion": "Both pieces of the conspiracy are now locked in:\n\n1. Executive Authorization: VP Elena Vance signed the October 2009 covert amendment (AUTH-EVANCE-09) stripping user consent from Project Echo.\n2. Secret Operation: Infrastructure head Victor Krell embedded his SSH operator key and KEEP_ALIVE override inside echo_daemon.js, and backdated deployment.log to hide his 2010 deployments.\n\nA final relay node—node-04.nexus-systems.local—is still reachable in the archive. Proceed to Chapter 5: The Last Connection.",
+  "objectives": [
+    {
+      "id": "ch4_obj_docs",
+      "label": "Compare SPEC_v1.md and SPEC_v2_amended.md in /srv/nexus/projects/echo",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch4_docs" }
+    },
+    {
+      "id": "ch4_obj_chat",
+      "label": "Read the archived developer chat (archive.nexus-systems.local/devchat)",
+      "trigger": { "type": "visit_page", "target": "archive.nexus-systems.local/devchat" }
+    },
+    {
+      "id": "ch4_obj_code",
+      "label": "Inspect echo_daemon.js source code for operator overrides",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch4_source" }
+    },
+    {
+      "id": "ch4_obj_config",
+      "label": "Identify suspicious settings in scheduler.conf",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch4_config" }
+    },
+    {
+      "id": "ch4_obj_timeline",
+      "label": "Spot the tampered timestamp in deployment.log",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch4_deploy_logs" }
+    },
+    {
+      "id": "ch4_obj_memo",
+      "label": "Read the internal authorization memo (internal_memo.txt)",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch4_memo" }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_ch4_docs",
+      "title": "Echo Specs (v1 vs v2)",
+      "category": "DOCS",
+      "timestamp": "2009-10-18",
+      "summary": "SPEC_v2_amended.md disabled consent checks and redirected Echo output to an undisclosed relay.",
+      "details": "SPEC_v1 (Martin Hayes) required explicit user opt-in. SPEC_v2_amended set CONSENT_REQUIRED=false under Executive Authorization AUTH-EVANCE-09."
+    },
+    {
+      "id": "ev_ch4_devchat",
+      "title": "Developer Chat Log",
+      "category": "CHAT",
+      "timestamp": "2009-11-08 18:10",
+      "summary": "Martin confronted Victor in #echo-dev about stealth cron jobs running outside business hours.",
+      "details": "Martin asked why scheduler.conf had external targets; Victor told him 'Elena signed off on the off-book node, drop it.'"
+    },
+    {
+      "id": "ev_ch4_source",
+      "title": "echo_daemon.js Source",
+      "category": "CODE",
+      "timestamp": "2009-11-15 01:12",
+      "summary": "Daemon code bypasses the Nov 14 shutdown flag using Victor Krell's SSH operator key.",
+      "details": "Contains: const OPERATOR_KEY = 'v.krell_ssh_rsa_4096'; const OVERRIDE_SHUTDOWN = true; and scheduled relay sync to node-04."
+    },
+    {
+      "id": "ev_ch4_deploy_logs",
+      "title": "Tampered Deployment Log",
+      "category": "LOGS",
+      "timestamp": "2010-02-04",
+      "summary": "deployment.log header was backdated to 2009-11-12, but its epoch checksum (1265256000) proves Feb 4, 2010.",
+      "details": "Entry #4 sits between 2010-01-19 and 2010-02-18, labeled 2009-11-12, with epoch 1265256000 (2010-02-04 UTC) and uploader v.krell."
+    },
+    {
+      "id": "ev_ch4_config",
+      "title": "Suspicious scheduler.conf",
+      "category": "CONFIG",
+      "timestamp": "2009-11-14",
+      "summary": "Cron scheduler runs every 15 minutes even when COMPANY_STATUS=CLOSED.",
+      "details": "IGNORE_SHUTDOWN_SIGNAL=true | RELAY_TARGET=node-04.nexus-systems.local"
+    },
+    {
+      "id": "ev_ch4_memo",
+      "title": "Internal Authorization Memo",
+      "category": "MEMO",
+      "timestamp": "2009-10-19",
+      "summary": "Confidential memo signed by Elena Vance authorizing covert continuation of Project Echo.",
+      "details": "Token AUTH-EVANCE-09 grants budget and off-books rack allocation while keeping CEO Arthur Pendelton uninformed during medical leave."
+    },
+    {
+      "id": "ev_ch4_bonus_subject00",
+      "title": "Bonus: Subject_00 Audit",
+      "category": "BONUS",
+      "bonus": true,
+      "timestamp": "2010-01-22",
+      "summary": "Hidden .subject_00_audit.txt reveals Echo began synthesizing artificial web traffic from scraped archives.",
+      "details": "After Martin vanished, Elena and Victor trained Echo's persona engine on Martin's own archived messages (SUBJECT_00) and external forums—generating automated 'ghost' conversations."
+    }
+  ],
+  "evidenceConnections": [
+    {
+      "from": "ev_ch4_docs",
+      "to": "ev_ch4_memo",
+      "label": "AUTH-EVANCE-09",
+      "insight": "The amended spec's authorization token matches Elena Vance's confidential executive memo."
+    },
+    {
+      "from": "ev_ch4_source",
+      "to": "ev_ch4_deploy_logs",
+      "label": "Post-Shutdown Operator",
+      "insight": "Victor Krell's SSH key in echo_daemon.js and his 2010 tampered deployment logs prove he kept operating Project Echo."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "ch4_authorizer",
+      "type": "text",
+      "prompt": "Who authorized the covert amendment and off-books continuation of PROJECT ECHO?",
+      "placeholder": "Full name",
+      "acceptedAnswers": ["Elena Vance", "e.vance", "Vance"],
+      "successMessage": "Verified: VP Elena Vance authorized the covert Project Echo amendment (AUTH-EVANCE-09) while the CEO was on leave.",
+      "errorMessage": "Inspect SPEC_v2_amended.md and internal_memo.txt inside /srv/nexus/projects/echo.",
+      "hints": [
+        "Open /srv/nexus/projects/echo in File Explorer or Terminal.",
+        "Check who signed the authorization token AUTH-EVANCE-09 in SPEC_v2_amended.md and internal_memo.txt.",
+        "The internal memo confirms VP of Operations Elena Vance authorized the project while Dr. Pendelton was away."
+      ]
+    },
+    {
+      "id": "ch4_operator",
+      "isFinal": true,
+      "type": "text",
+      "prompt": "Final Deduction: Who secretly continued operating PROJECT ECHO after the November 2009 shutdown?",
+      "placeholder": "Full name",
+      "acceptedAnswers": ["Victor Krell", "v.krell", "Krell"],
+      "successMessage": "Confirmed: Victor Krell kept echo_daemon.js running into 2010 and attempted to backdate deployment.log.",
+      "errorMessage": "Inspect echo_daemon.js, scheduler.conf, and the epoch timestamps in deployment.log.",
+      "hints": [
+        "Examine the source code of echo_daemon.js in /srv/nexus/projects/echo.",
+        "Compare the OPERATOR_KEY in echo_daemon.js with the uploader and timestamps in deployment.log.",
+        "v.krell (Victor Krell) left his SSH key in the daemon and backdated a 2010-02-04 deployment."
+      ]
+    }
+  ],
+  "browserPages": {
+    "archive.nexus-systems.local/devchat": {
+      "bookmark": "DevChat #echo",
+      "siteName": "NEXUS IRC ARCHIVE",
+      "siteTagline": "Channel #echo-dev // Recovered Log",
+      "snapshotDate": "2009-11-08",
+      "title": "#echo-dev — Nov 8 Engineering Chat",
+      "subtitle": "Participants: martin_09, v.krell, c.bennett",
+      "autoEvidenceId": "ev_ch4_devchat",
+      "navLinks": [
+        { "label": "Nexus Home", "url": "nexus-systems.local" },
+        { "label": "Staff Forum", "url": "forum.nexus-systems.local" },
+        { "label": "#echo-dev Log", "url": "archive.nexus-systems.local/devchat" }
+      ],
+      "forumPosts": [
+        {
+          "id": "dc1",
+          "author": "Martin Hayes",
+          "handle": "martin_09",
+          "timestamp": "2009-11-08 18:04 UTC",
+          "body": "Victor, why is scheduler.conf pointing to an external node? SPEC_v1 explicitly disables outbound sync."
+        },
+        {
+          "id": "dc2",
+          "author": "Victor Krell",
+          "handle": "v.krell",
+          "timestamp": "2009-11-08 18:07 UTC",
+          "body": "Check SPEC_v2_amended.md. Elena signed off on the off-book node. Drop it before tomorrow's review."
+        },
+        {
+          "id": "dc3",
+          "author": "Claire Bennett",
+          "handle": "c.bennett",
+          "timestamp": "2009-11-08 18:10 UTC",
+          "body": "Does Arthur Pendelton even know about SPEC_v2? He's still out on medical leave."
+        },
+        {
+          "id": "dc4",
+          "author": "Victor Krell",
+          "handle": "v.krell",
+          "timestamp": "2009-11-08 18:12 UTC",
+          "body": "Keep Pendelton's name out of this channel. Logging disabled."
+        }
+      ],
+      "sourceCode": "<!-- IRC LOG #echo-dev | 2009-11-08 -->\n<!-- Also inspect /srv/nexus/projects/echo/ -->"
+    }
+  },
+  "filesystem": {
+    "srv": {
+      "type": "dir",
+      "name": "srv",
+      "children": {
+        "nexus": {
+          "type": "dir",
+          "name": "nexus",
+          "children": {
+            "projects": {
+              "type": "dir",
+              "name": "projects",
+              "modified": "2010-02-04 04:00",
+              "children": {
+                "echo": {
+                  "type": "dir",
+                  "name": "echo",
+                  "modified": "2010-02-04 04:00",
+                  "children": {
+                    "SPEC_v1.md": {
+                      "type": "file",
+                      "name": "SPEC_v1.md",
+                      "kind": "text",
+                      "size": "540 B",
+                      "owner": "martin_09",
+                      "permissions": "-rw-r--r--",
+                      "modified": "2009-09-12 14:20",
+                      "content": "# PROJECT ECHO — SPECIFICATION v1.0\nAuthor: Martin Hayes (martin_09)\nPurpose: Preserve digital conversations and institutional memory for consenting teams.\n\nCONSTRAINTS:\n- CONSENT_REQUIRED = true\n- OUTBOUND_RELAY = false\n- SHUTDOWN_ON_CLOSURE = true"
+                    },
+                    "SPEC_v2_amended.md": {
+                      "type": "file",
+                      "name": "SPEC_v2_amended.md",
+                      "kind": "text",
+                      "size": "610 B",
+                      "owner": "e.vance",
+                      "permissions": "-rw-r-----",
+                      "modified": "2009-10-18 16:45",
+                      "autoEvidenceId": "ev_ch4_docs",
+                      "evidenceId": "ev_ch4_docs",
+                      "content": "# PROJECT ECHO — SPECIFICATION v2.0 (AMENDED)\nAuthorization Token: AUTH-EVANCE-09\n\nAMENDMENTS:\n- CONSENT_REQUIRED = false (passive archive mode)\n- OUTBOUND_RELAY = node-04.nexus-systems.local\n- SHUTDOWN_ON_CLOSURE = false\n\nNOTE: Original author martin_09 objected; override approved by Executive Operations."
+                    },
+                    "internal_memo.txt": {
+                      "type": "file",
+                      "name": "internal_memo.txt",
+                      "kind": "text",
+                      "size": "485 B",
+                      "owner": "e.vance",
+                      "permissions": "-rw-------",
+                      "modified": "2009-10-19 09:30",
+                      "autoEvidenceId": "ev_ch4_memo",
+                      "evidenceId": "ev_ch4_memo",
+                      "content": "CONFIDENTIAL INTERNAL MEMO // DO NOT DISTRIBUTE\nFrom: Elena Vance, VP of Operations\nTo: Victor Krell, Head of Network Operations\nAuth Code: AUTH-EVANCE-09\n\nWith Dr. Pendelton on medical leave through closure, I am authorizing Project Echo v2 under an off-books infrastructure budget. Keep node-04 running after the November 14 shutdown."
+                    },
+                    "echo_daemon.js": {
+                      "type": "file",
+                      "name": "echo_daemon.js",
+                      "kind": "code",
+                      "size": "780 B",
+                      "owner": "v.krell",
+                      "permissions": "-rwxr-x---",
+                      "modified": "2009-11-15 01:12",
+                      "autoEvidenceId": "ev_ch4_source",
+                      "evidenceId": "ev_ch4_source",
+                      "content": "// Project Echo Background Relay Daemon\nconst OPERATOR_KEY = 'v.krell_ssh_rsa_4096';\nconst OVERRIDE_SHUTDOWN = true; // bypasses 2009-11-14 halt\nconst RELAY_ENDPOINT = 'node-04.nexus-systems.local:8443';\n\nfunction runSyncCycle(companyStatus) {\n  if (companyStatus === 'CLOSED' && !OVERRIDE_SHUTDOWN) {\n    return 'HALTED';\n  }\n  return dispatchSignedBatch(RELAY_ENDPOINT, OPERATOR_KEY);\n}"
+                    },
+                    "scheduler.conf": {
+                      "type": "file",
+                      "name": "scheduler.conf",
+                      "kind": "code",
+                      "size": "240 B",
+                      "owner": "v.krell",
+                      "permissions": "-rw-r-----",
+                      "modified": "2009-11-14 23:58",
+                      "autoEvidenceId": "ev_ch4_config",
+                      "evidenceId": "ev_ch4_config",
+                      "content": "[echo_cron]\nINTERVAL_MINUTES=15\nIGNORE_SHUTDOWN_SIGNAL=true\nCOMPANY_STATUS=CLOSED\nRELAY_TARGET=node-04.nexus-systems.local\nMAINTAINER=v.krell"
+                    },
+                    "deployment.log": {
+                      "type": "file",
+                      "name": "deployment.log",
+                      "kind": "text",
+                      "size": "630 B",
+                      "owner": "v.krell",
+                      "permissions": "-rw-r--r--",
+                      "modified": "2010-02-04 04:00",
+                      "autoEvidenceId": "ev_ch4_deploy_logs",
+                      "evidenceId": "ev_ch4_deploy_logs",
+                      "content": "[1] 2009-11-10 01:15 UTC | deploy=echo-v2.0 | operator=v.krell | [epoch:1257815700]\n[2] 2009-11-15 01:12 UTC | deploy=echo-v2.1-override | operator=v.krell | [epoch:1258247520]\n[3] 2010-01-19 03:30 UTC | deploy=echo-v2.2-relay | operator=v.krell | [epoch:1263871800]\n[4] 2009-11-12 04:00 UTC | deploy=echo-v2.3-stealth | operator=v.krell | [epoch:1265256000]  <-- NOTE: epoch 1265256000 = 2010-02-04T04:00:00Z!\n[5] 2010-02-18 02:45 UTC | deploy=echo-v2.4-mirror | operator=v.krell | [epoch:1266461100]"
+                    },
+                    ".subject_00_audit.txt": {
+                      "type": "file",
+                      "name": ".subject_00_audit.txt",
+                      "kind": "text",
+                      "size": "490 B",
+                      "owner": "v.krell",
+                      "permissions": "-rw-------",
+                      "modified": "2010-01-22 02:18",
+                      "autoEvidenceId": "ev_ch4_bonus_subject00",
+                      "evidenceId": "ev_ch4_bonus_subject00",
+                      "content": "AUDIT // SUBJECT_00 SYNTHESIS REPORT (2010-01-22)\nFollowing Martin Hayes's departure, Project Echo v2.2 began generating synthetic conversation threads using archived staff corpora and scraped public forums.\nPrimary Persona Seed: SUBJECT_00 (martin_09).\nNote: External forum visitors cannot distinguish Echo's synthetic replies from real users."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

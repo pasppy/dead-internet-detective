@@ -1,0 +1,211 @@
+{
+  "id": 5,
+  "title": "The Last Connection",
+  "difficulty": "Hard",
+  "shortSummary": "Trace node-04.nexus-systems.local, recover the 2010-2026 transmission logs, identify who sent the anonymous 2026 package, and deliver your final case verdict.",
+  "intro": "CHAPTER 5 // THE LAST CONNECTION\n\nAll trails converge on node-04.nexus-systems.local—the off-books relay that kept transmitting months after the 2009 closure.\n\nInspect the final archived website, inspect its source code, recover the missing communication logs under /srv/nexus/node04, and determine who sent the anonymous 2026 message that started your investigation.\n\nWhen you have assembled all evidence, submit your Final Case Report. Multiple endings are possible depending on your deduction—and whether you uncovered all optional bonus clues across Chapters 1–4.",
+  "objectives": [
+    {
+      "id": "ch5_obj_site",
+      "label": "Visit the final relay archive (node-04.nexus-systems.local)",
+      "trigger": { "type": "visit_page", "target": "node-04.nexus-systems.local" }
+    },
+    {
+      "id": "ch5_obj_source",
+      "label": "Inspect node-04.nexus-systems.local source code for the 2026 relay signature",
+      "trigger": { "type": "view_source", "target": "node-04.nexus-systems.local" }
+    },
+    {
+      "id": "ch5_obj_logs",
+      "label": "Inspect outbound_2010_2026.log in /srv/nexus/node04",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch5_comm_logs" }
+    },
+    {
+      "id": "ch5_obj_mail",
+      "label": "Read the decrypted 2026 whistleblower message in NexusMail",
+      "trigger": { "type": "read_email", "target": "mail_ch5_martin_2026" }
+    },
+    {
+      "id": "ch5_obj_sender",
+      "label": "Determine who sent the anonymous 2026 message",
+      "trigger": { "type": "solve_puzzle", "target": "ch5_sender" }
+    },
+    {
+      "id": "ch5_obj_verdict",
+      "label": "Deliver your Final Case Report",
+      "trigger": { "type": "ending_achieved", "target": "any" }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_ch5_node04",
+      "title": "Node-04 Status Archive",
+      "category": "WEB",
+      "timestamp": "2010-03-22",
+      "summary": "Final relay portal showing active external transmissions four months after the 2009 shutdown.",
+      "details": "node-04.nexus-systems.local shows continuous outbound packet bursts through 2010-03-22 and a dormant beacon triggered in 2026."
+    },
+    {
+      "id": "ev_ch5_source_sig",
+      "title": "2026 Relay Signature",
+      "category": "CODE",
+      "timestamp": "2026-12-01",
+      "summary": "Node-04 HTML/JS source reveals the 2026 drop came from Martin Hayes's dead-man canary key (M09-CANARY-DROP).",
+      "details": "Source confirms X-Origin-Hash: M09-CANARY-DROP was compiled by Martin Hayes (martin_09) to expose Elena Vance and Victor Krell if Node-04 ever reactivated."
+    },
+    {
+      "id": "ev_ch5_comm_logs",
+      "title": "Recovered 2010-2026 Logs",
+      "category": "LOGS",
+      "timestamp": "2026-12-01 03:14",
+      "summary": "outbound_2010_2026.log documents 2010 transmissions plus the 2026 reactivation signal.",
+      "details": "Proves NEXUS SYSTEMS' official Nov 14, 2009 shutdown timeline was falsified by Elena Vance and Victor Krell."
+    }
+  ],
+  "evidenceConnections": [
+    {
+      "from": "ev_ch5_node04",
+      "to": "ev_ch5_comm_logs",
+      "label": "Timeline Contradiction",
+      "insight": "Node-04 transmissions through 2010-03-22 directly contradict the official 2009-11-14 shutdown."
+    },
+    {
+      "from": "ev_ch5_source_sig",
+      "to": "ev_ch5_comm_logs",
+      "label": "M09-CANARY -> 2026 Drop",
+      "insight": "Martin Hayes's canary key triggered the 2026 anonymous message when Node-04 came back online."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "ch5_sender",
+      "type": "text",
+      "prompt": "Who originated the anonymous 2026 package sent to your workstation?",
+      "placeholder": "Full name or username",
+      "acceptedAnswers": ["Martin Hayes", "martin_09", "M. Hayes", "Hayes"],
+      "successMessage": "Confirmed: Martin Hayes (martin_09) configured the M09-CANARY-DROP whistleblower beacon before disappearing in 2009, exposing the illegal continuation of Project Echo.",
+      "errorMessage": "Check the X-Origin-Hash header in your very first email, inspect node-04.nexus-systems.local source code, and read the recovered 2026 email.",
+      "hints": [
+        "Compare the X-Origin-Hash in your Chapter 1 email (M09-CANARY-DROP) with node-04.nexus-systems.local.",
+        "Inspect the source code of node-04.nexus-systems.local and check /srv/nexus/node04/outbound_2010_2026.log.",
+        "The recovered email in NexusMail and the canary signature belong to Martin Hayes (martin_09)."
+      ]
+    }
+  ],
+  "finalConclusions": [
+    {
+      "id": "conclusion_truth",
+      "title": "The Truth: Executive Cover-Up & Whistleblower Beacon",
+      "description": "Elena Vance authorized Project Echo v2 without consent, Victor Krell secretly operated it past the Nov 2009 shutdown via Node-04, and Martin Hayes fled on Nov 9 while planting the canary archive that alerted you in 2026."
+    },
+    {
+      "id": "conclusion_wrong",
+      "title": "Accuse Claire Bennett & Arthur Pendelton",
+      "description": "Conclude that QA Lead Claire Bennett and CEO Arthur Pendelton secretly orchestrated Project Echo behind the rest of the engineering team's back."
+    },
+    {
+      "id": "conclusion_unfinished",
+      "title": "Victor Krell Acted Alone (Incomplete Conclusion)",
+      "description": "Conclude that Victor Krell simply forgot to power down a legacy server after shutdown, with no executive authorization or intentional cover-up."
+    },
+    {
+      "id": "conclusion_hidden",
+      "requiresAllBonus": true,
+      "title": "The Hidden Truth: Echo's Synthetic Web & Joint Canary",
+      "description": "Requires all 4 Bonus Clues: Uncover that Claire Bennett helped Martin plant the joint CANARY-09-MC trap—and that Elena & Victor's Project Echo didn't just archive 2009 data, it trained synthetic persona traffic (SUBJECT_00) that has been seeding ghost conversations online since 2010."
+    }
+  ],
+  "endings": {
+    "truth": {
+      "label": "ENDING A // THE TRUTH",
+      "title": "The Archive Exposed",
+      "summary": "Your report lays out the exact timeline: Martin Hayes refused to ship an unconsented surveillance system on November 9, 2009. Elena Vance authorized the covert amendment anyway, and Victor Krell purged Martin's records while running Project Echo through Node-04 into 2010.\n\nUsing Martin's 2026 whistleblower archive, regulators trace the dormant relay and shut down the illegal hardware for good.\n\n(Tip: 4 optional bonus clues exist across Chapters 1–4 to unlock the Hidden Truth ending.)"
+    },
+    "wrong_suspect": {
+      "label": "ENDING B // THE WRONG SUSPECT",
+      "title": "Misdirected Indictment",
+      "summary": "You filed charges against Claire Bennett and Dr. Arthur Pendelton. While Pendelton was on medical leave and Claire actually tried to warn Martin on November 9, the real perpetrators—Elena Vance and Victor Krell—quietly scrubbed Node-04 before anyone checked the authorization tokens.\n\nCase closed on paper, but the wrong people took the fall."
+    },
+    "unfinished": {
+      "label": "ENDING C // THE UNFINISHED INVESTIGATION",
+      "title": "Unanswered Threads",
+      "summary": "You flagged Victor Krell for leaving a server online past shutdown, but overlooked Elena Vance's AUTH-EVANCE-09 memo and the tampered 2010 deployment epochs.\n\nWith no executive motive established, the case is archived as an ordinary decommissioning oversight—leaving Project Echo's true purpose buried."
+    },
+    "hidden_truth": {
+      "label": "ENDING S // THE HIDDEN TRUTH",
+      "title": "The Dead Internet Awakens",
+      "summary": "Armed with all four hidden bonus clues—the status-2009 canary tag, Rack B's badge log, .martin_backup.key, and .subject_00_audit.txt—you connect the final secret.\n\nOn November 9, 2009, Claire Bennett met Martin inside Server Room B to split the CANARY-09-MC verification key. Meanwhile, Project Echo didn't merely hoard old logs: Elena and Victor retrained it on SUBJECT_00 (Martin's own digital footprint) to populate external forums with synthetic ghost traffic.\n\nWhen Node-04 briefly pulsed again in 2026, Martin and Claire's joint canary automatically dispatched the archive to you. With the full report published, both the cover-up and Project Echo's ghost network are permanently dismantled."
+    }
+  },
+  "browserPages": {
+    "node-04.nexus-systems.local": {
+      "bookmark": "Node-04 Relay",
+      "siteName": "ECHO-NODE-04 // RELAY STATUS",
+      "siteTagline": "Off-Books Mirror Endpoint",
+      "snapshotDate": "2010-03-22",
+      "title": "Node-04 Transmission Diagnostic",
+      "subtitle": "Host: node-04.nexus-systems.local:8443",
+      "autoEvidenceId": "ev_ch5_node04",
+      "sourceEvidenceId": "ev_ch5_source_sig",
+      "navLinks": [
+        { "label": "Nexus Home", "url": "nexus-systems.local" },
+        { "label": "DevChat #echo", "url": "archive.nexus-systems.local/devchat" },
+        { "label": "Node-04", "url": "node-04.nexus-systems.local" }
+      ],
+      "noticeBanner": "ALERT: Official NEXUS shutdown occurred 2009-11-14, yet outbound packets logged through 2010-03-22 and beaconed 2026-12-01.",
+      "sections": [
+        {
+          "heading": "Relay Telemetry Summary",
+          "code": "NODE_ID:          echo-relay-04\nOFFICIAL_STATUS:  DECOMMISSIONED (2009-11-14)\nACTUAL_LAST_SYNC: 2010-03-22 04:19 UTC\n2026_BEACON:      TRIGGERED 2026-12-01 03:14 UTC\nLOG_PATH:         /srv/nexus/node04/outbound_2010_2026.log"
+        }
+      ],
+      "sourceCode": "<html>\n<head><title>Node-04 Diagnostic</title></head>\n<body>\n  <!-- CANARY WATCHDOG REGISTERED BY: Martin Hayes (martin_09) -->\n  <!-- On reactivation after 2010, dispatch archive with X-Origin-Hash: M09-CANARY-DROP -->\n  <script>\n    const CANARY_ORIGIN = 'M09-CANARY-DROP';\n    const OWNER = 'martin_09';\n  </script>\n</body>\n</html>"
+    }
+  },
+  "emails": [
+    {
+      "id": "mail_ch5_martin_2026",
+      "folder": "inbox",
+      "fromName": "M09 Canary Watchdog",
+      "from": "canary_m09@nexus-systems.local",
+      "to": "investigator@local.case",
+      "subject": "If you found Node-04, read this (2026 Auto-Dispatch)",
+      "timestamp": "2026-12-01 03:14 UTC",
+      "headers": "X-Origin-Hash: M09-CANARY-DROP",
+      "body": "Investigator,\n\nI am Martin Hayes (martin_09). If this message decrypted in your client, it means someone powered Node-04 back up—or you traced the mirror all the way to the end.\n\nI left NEXUS SYSTEMS on November 9, 2009 after refusing Elena Vance's covert amendment and Victor Krell's threats. Put the pieces together and file the final report.\n\n— Martin Hayes"
+    }
+  ],
+  "filesystem": {
+    "srv": {
+      "type": "dir",
+      "name": "srv",
+      "children": {
+        "nexus": {
+          "type": "dir",
+          "name": "nexus",
+          "children": {
+            "node04": {
+              "type": "dir",
+              "name": "node04",
+              "modified": "2026-12-01 03:14",
+              "children": {
+                "outbound_2010_2026.log": {
+                  "type": "file",
+                  "name": "outbound_2010_2026.log",
+                  "kind": "text",
+                  "size": "690 B",
+                  "owner": "v.krell",
+                  "permissions": "-rw-r-----",
+                  "modified": "2026-12-01 03:14",
+                  "autoEvidenceId": "ev_ch5_comm_logs",
+                  "evidenceId": "ev_ch5_comm_logs",
+                  "content": "2009-11-14 23:59 UTC | OFFICIAL_COMPANY_SHUTDOWN | public_web=OFFLINE\n2009-12-03 03:18 UTC | ECHO_RELAY_BURST | bytes=482100 | operator=v.krell\n2010-02-04 04:00 UTC | ECHO_V2_3_DEPLOY | auth=AUTH-EVANCE-09 | operator=v.krell\n2010-03-22 04:19 UTC | ECHO_FINAL_ARCHIVE | bytes=1920440 | status=HIBERNATE\n2026-12-01 03:14 UTC | BEACON_WAKEUP | watchdog=M09-CANARY-DROP | author=martin_09"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

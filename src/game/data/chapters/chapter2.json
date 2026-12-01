@@ -1,0 +1,300 @@
+{
+  "id": 2,
+  "title": "The Missing Developer",
+  "difficulty": "Easy to Medium",
+  "shortSummary": "Martin Hayes vanished from company records days before NEXUS SYSTEMS closed. Cross-reference emails, attachments, and forum posts to catch who lied.",
+  "intro": "CHAPTER 2 // THE MISSING DEVELOPER\n\nMartin Hayes (martin_09) was purged from the corporate directory shortly before the November 14, 2009 shutdown.\n\nA recovered mail spool and internal company forum (forum.nexus-systems.local) have now been decrypted.\n\nThree employees give conflicting accounts of Martin's final working day. Compare email timestamps, meeting attachments, and forum statements to uncover the truth.",
+  "conclusion": "Contradiction exposed!\n\nElena claimed Martin left on November 6, and Victor claimed he had zero contact with Martin after November 4.\n\nYet the November 9 meeting schedule, Martin's 21:14 resignation draft, and Victor's 22:47 'RE: Vault Lock' email prove Martin was active through November 9, 2009—and Victor Krell was the last person to communicate with him before his records were wiped.\n\nIn the forum, Claire also hinted at an unindexed directory. Open File Explorer or Terminal to investigate /srv/nexus.",
+  "objectives": [
+    {
+      "id": "ch2_obj_email",
+      "label": "Open NexusMail and read employee emails about Martin",
+      "trigger": { "type": "read_email", "target": "mail_ch2_claire_warn" }
+    },
+    {
+      "id": "ch2_obj_timestamps",
+      "label": "Examine late-night email timestamps from November 9",
+      "trigger": { "type": "read_email", "target": "mail_ch2_victor_lock" }
+    },
+    {
+      "id": "ch2_obj_attachment",
+      "label": "Inspect the meeting schedule attachment reference",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch2_schedule" }
+    },
+    {
+      "id": "ch2_obj_forum",
+      "label": "Open the company forum (forum.nexus-systems.local)",
+      "trigger": { "type": "visit_page", "target": "forum.nexus-systems.local" }
+    },
+    {
+      "id": "ch2_obj_draft",
+      "label": "Read Martin's unsent resignation draft in Drafts",
+      "trigger": { "type": "read_email", "target": "mail_ch2_martin_draft" }
+    },
+    {
+      "id": "ch2_obj_contradict",
+      "label": "Solve the timeline contradiction in Case Deduction",
+      "trigger": { "type": "solve_puzzle", "target": "ch2_disappearance" }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_ch2_emails",
+      "title": "Nov 9 Employee Emails",
+      "category": "EMAIL",
+      "timestamp": "2009-11-09 22:47",
+      "summary": "Victor Krell emailed Martin at 22:47 ordering him away from the server rack before midnight revocation.",
+      "details": "At 21:50, Claire warned Martin that Victor was locking down the vault. At 22:47, Victor wrote directly to Martin: 'Step away from the rack, Martin. Your credentials expire at midnight.'"
+    },
+    {
+      "id": "ev_ch2_announcement",
+      "title": "Company Shutdown Memo",
+      "category": "MEMO",
+      "timestamp": "2009-11-14 09:00",
+      "summary": "Official announcement from Elena Vance stating NEXUS SYSTEMS closed cleanly on Nov 14.",
+      "details": "Elena Vance claimed all engineering projects ended smoothly and staff departed amicably."
+    },
+    {
+      "id": "ev_ch2_forum",
+      "title": "Forum Employee Statements",
+      "category": "FORUM",
+      "timestamp": "2009-11-13",
+      "summary": "Elena claimed Martin left Nov 6; Victor claimed no contact after Nov 4; Claire saw his light on late.",
+      "details": "On forum.nexus-systems.local, both Elena Vance and Victor Krell gave earlier departure dates for Martin that contradict Nov 9 records."
+    },
+    {
+      "id": "ev_ch2_schedule",
+      "title": "Nov 9 Meeting Schedule",
+      "category": "ATTACHMENT",
+      "timestamp": "2009-11-09 14:00",
+      "summary": "Attachment nov9_meeting_schedule.txt lists Martin Hayes, Elena Vance, and Victor Krell at 14:00.",
+      "details": "Subject: Emergency Architecture Review — Echo Vault. Attendees: M. Hayes, E. Vance, V. Krell. Date: 2009-11-09 14:00."
+    },
+    {
+      "id": "ev_ch2_resignation",
+      "title": "Martin's Resignation Draft",
+      "category": "DRAFT",
+      "timestamp": "2009-11-09 21:14",
+      "summary": "Unsent resignation draft written by Martin on Nov 9 refusing to deploy unconsented tracking.",
+      "details": "Draft saved at 2009-11-09 21:14: 'I refuse to ship the October amendment. Users never consented to passive scraping.'"
+    },
+    {
+      "id": "ev_ch2_bonus_badge",
+      "title": "Bonus: Rack B Badge Log",
+      "category": "BONUS",
+      "bonus": true,
+      "timestamp": "2009-11-09 21:42",
+      "summary": "Recovered trash email attachment showing Claire Bennett entered Server Room B alongside Martin at 21:42.",
+      "details": "rack_b_access.log proves Claire Bennett physically entered Server Room B while Martin was backing up data—25 minutes before Victor remotely revoked Martin's badge."
+    }
+  ],
+  "evidenceConnections": [
+    {
+      "from": "ev_ch2_forum",
+      "to": "ev_ch2_schedule",
+      "label": "Lies vs Nov 9 Schedule",
+      "insight": "The Nov 9 14:00 meeting proves Elena and Victor both lied on the forum about when Martin left."
+    },
+    {
+      "from": "ev_ch2_resignation",
+      "to": "ev_ch2_emails",
+      "label": "Nov 9 Final Timeline",
+      "insight": "Martin drafted his resignation at 21:14, was warned by Claire at 21:50, and received Victor's threat at 22:47."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "ch2_disappearance",
+      "isFinal": true,
+      "type": "multi",
+      "prompt": "Final Deduction: Reconstruct Martin's true final working day and last contact.",
+      "fields": [
+        {
+          "id": "last_date",
+          "label": "On what date did Martin actually disappear from active company records (YYYY-MM-DD)?",
+          "type": "text",
+          "placeholder": "e.g., 2009-11-09",
+          "acceptedAnswers": ["2009-11-09", "November 9, 2009", "Nov 9, 2009", "November 9", "Nov 9"]
+        },
+        {
+          "id": "last_contact",
+          "label": "Who was the last employee to communicate directly with Martin via email?",
+          "type": "select",
+          "correctOptionId": "victor",
+          "options": [
+            { "id": "elena", "label": "Elena Vance (VP of Operations)" },
+            { "id": "claire", "label": "Claire Bennett (QA Lead)" },
+            { "id": "victor", "label": "Victor Krell (Head of Network Operations)" },
+            { "id": "arthur", "label": "Dr. Arthur Pendelton (CEO)" }
+          ]
+        }
+      ],
+      "successMessage": "Timeline reconstructed: Martin worked late on 2009-11-09, and Victor Krell sent the final 22:47 email right before revoking his access.",
+      "errorMessage": "Compare the forum claims against timestamps in Drafts, Inbox, Sent, and the meeting schedule attachment.",
+      "hints": [
+        "Open NexusMail and check Inbox, Sent, Drafts, and attachments carefully.",
+        "Compare the forum statements at forum.nexus-systems.local against the timestamps on emails and nov9_meeting_schedule.txt.",
+        "Martin's draft (21:14), Claire's warning (21:50), and Victor's 'RE: Vault Lock' email (22:47) all occur on 2009-11-09."
+      ]
+    }
+  ],
+  "browserPages": {
+    "forum.nexus-systems.local": {
+      "bookmark": "Staff Forum",
+      "siteName": "NEXUS INTERNAL FORUM",
+      "siteTagline": "Intranet Discussion Board // Read-Only Mirror",
+      "snapshotDate": "2009-11-13",
+      "title": "Thread: Where did Martin go before shutdown?",
+      "subtitle": "Board: General / Transition // Thread #412",
+      "autoEvidenceId": "ev_ch2_forum",
+      "navLinks": [
+        { "label": "Nexus Home", "url": "nexus-systems.local" },
+        { "label": "Forum Index", "url": "forum.nexus-systems.local" },
+        { "label": "Server Notice", "url": "forum.nexus-systems.local/thread-archive" }
+      ],
+      "forumPosts": [
+        {
+          "id": "fp1",
+          "author": "Claire Bennett",
+          "handle": "c.bennett",
+          "timestamp": "2009-11-11 10:15 UTC",
+          "body": "Has anyone heard from Martin? His workstation is cleared out and his directory profile vanished, even though I saw his desk lamp on late earlier this week."
+        },
+        {
+          "id": "fp2",
+          "author": "Elena Vance",
+          "handle": "e.vance",
+          "timestamp": "2009-11-11 11:02 UTC",
+          "body": "Martin submitted his resignation quietly on Friday, Nov 6 at 17:00 and left for personal reasons. Neither I nor Victor have spoken with him since last week."
+        },
+        {
+          "id": "fp3",
+          "author": "Victor Krell",
+          "handle": "v.krell",
+          "timestamp": "2009-11-11 11:19 UTC",
+          "body": "Confirming Elena's note. I hadn't spoken to Martin since Wednesday, Nov 4. Everything on the core servers was powered down cleanly for the Nov 14 closure."
+        },
+        {
+          "id": "fp4",
+          "author": "Claire Bennett",
+          "handle": "c.bennett",
+          "timestamp": "2009-11-12 16:40 UTC",
+          "body": "Weird. If everything is powering down cleanly, why is there an unindexed staging directory still mounted on the server?"
+        }
+      ],
+      "sourceCode": "<!-- NEXUS INTRANET FORUM #412 -->\n<!-- Note: Compare e.vance and v.krell claims against mail spool timestamps -->"
+    },
+    "forum.nexus-systems.local/thread-archive": {
+      "siteName": "NEXUS INTERNAL FORUM",
+      "snapshotDate": "2009-11-13",
+      "title": "Thread: Unindexed Directory on /srv/nexus",
+      "subtitle": "Board: Infrastructure Notes // Thread #419",
+      "navLinks": [
+        { "label": "Nexus Home", "url": "nexus-systems.local" },
+        { "label": "Forum Index", "url": "forum.nexus-systems.local" },
+        { "label": "Server Notice", "url": "forum.nexus-systems.local/thread-archive" }
+      ],
+      "forumPosts": [
+        {
+          "id": "fp5",
+          "author": "Claire Bennett",
+          "handle": "c.bennett",
+          "timestamp": "2009-11-13 09:12 UTC",
+          "body": "Before the portal went offline, I noticed a hidden dot-directory under /srv/nexus. Victor told me not to touch it and hid it from the web index."
+        }
+      ],
+      "sourceCode": "<!-- Hint for Chapter 3: inspect /srv/nexus with hidden files visible (ls -a) -->"
+    }
+  },
+  "emails": [
+    {
+      "id": "mail_ch2_shutdown",
+      "folder": "inbox",
+      "fromName": "Elena Vance",
+      "from": "e.vance@nexus-systems.local",
+      "to": "all-staff@nexus-systems.local",
+      "subject": "Official Closure of NEXUS SYSTEMS",
+      "timestamp": "2009-11-14 09:00 UTC",
+      "evidenceId": "ev_ch2_announcement",
+      "body": "Team,\n\nAs of today, November 14, 2009, NEXUS SYSTEMS is officially shutting down all operations and decommissioning our server racks.\n\nAll research projects have been terminated cleanly. Thank you for eight years of work.\n\n— Elena Vance, VP of Operations"
+    },
+    {
+      "id": "mail_ch2_schedule",
+      "folder": "inbox",
+      "fromName": "Office Calendar",
+      "from": "calendar@nexus-systems.local",
+      "to": "m.hayes@nexus-systems.local",
+      "subject": "CONFIRMED: Emergency Architecture Review (Nov 9)",
+      "timestamp": "2009-11-09 08:45 UTC",
+      "body": "Calendar invite accepted by all required participants. See attached meeting manifest.",
+      "attachments": [
+        {
+          "name": "nov9_meeting_schedule.txt",
+          "size": "384 B",
+          "evidenceId": "ev_ch2_schedule",
+          "content": "NEXUS SYSTEMS // INTERNAL SCHEDULE\nDate: 2009-11-09\nTime: 14:00 - 15:30 UTC\nRoom: Conference B\nTopic: Emergency Architecture Review — Echo Vault\nConfirmed Attendees:\n - Martin Hayes (martin_09)\n - Elena Vance (e.vance)\n - Victor Krell (v.krell)"
+        }
+      ]
+    },
+    {
+      "id": "mail_ch2_claire_warn",
+      "folder": "inbox",
+      "fromName": "Claire Bennett",
+      "from": "c.bennett@nexus-systems.local",
+      "to": "m.hayes@nexus-systems.local",
+      "subject": "Are you still in Server Room B?",
+      "timestamp": "2009-11-09 21:50 UTC",
+      "body": "Martin,\n\nI saw your desk light on when I came back for my charger. Victor is remoting into the vault switches right now and talking about revoking your credentials.\n\nPlease be careful and make sure you keep an offline copy of what we talked about.\n\n— Claire"
+    },
+    {
+      "id": "mail_ch2_victor_lock",
+      "folder": "inbox",
+      "fromName": "Victor Krell",
+      "from": "v.krell@nexus-systems.local",
+      "to": "m.hayes@nexus-systems.local",
+      "subject": "RE: Vault Lock",
+      "timestamp": "2009-11-09 22:47 UTC",
+      "autoEvidenceId": "ev_ch2_emails",
+      "body": "Step away from the rack, Martin.\n\nYou had your chance in the 14:00 meeting with Elena. Your credentials expire at midnight and your profile is being pulled from the directory.\n\nDo not touch /srv/nexus again.\n\n— V."
+    },
+    {
+      "id": "mail_ch2_martin_draft",
+      "folder": "drafts",
+      "fromName": "Martin Hayes",
+      "from": "m.hayes@nexus-systems.local",
+      "to": "e.vance@nexus-systems.local",
+      "subject": "Resignation — I will not sign off on the amendment",
+      "timestamp": "2009-11-09 21:14 UTC",
+      "autoEvidenceId": "ev_ch2_resignation",
+      "body": "[UNSENT DRAFT]\n\nElena,\n\nI cannot put my name on this system if it runs without user consent. What we built in Systems Engineering was meant to preserve opted-in conversations—not harvest private archives behind closed doors.\n\nIf you and Victor proceed tonight, I am taking my documentation and stepping away permanently.\n\n— Martin Hayes"
+    },
+    {
+      "id": "mail_ch2_martin_sent",
+      "folder": "sent",
+      "fromName": "Martin Hayes",
+      "from": "m.hayes@nexus-systems.local",
+      "to": "c.bennett@nexus-systems.local",
+      "subject": "Re: Canary checksum",
+      "timestamp": "2009-11-09 19:10 UTC",
+      "body": "Claire,\n\nThanks for staying late to verify the test suite. If Victor locks me out tonight, remember the staging directory under /srv/nexus.\n\n— M"
+    },
+    {
+      "id": "mail_ch2_trash_audit",
+      "folder": "trash",
+      "fromName": "Physical Security Daemon",
+      "from": "sec-badge@nexus-systems.local",
+      "to": "v.krell@nexus-systems.local",
+      "subject": "[PURGED] Door Access Log - Server Room B",
+      "timestamp": "2009-11-09 23:05 UTC",
+      "body": "Automated physical access report prior to manual purge.",
+      "attachments": [
+        {
+          "name": "rack_b_access.log",
+          "size": "412 B",
+          "evidenceId": "ev_ch2_bonus_badge",
+          "content": "2009-11-09 21:30:11  BADGE_GRANTED  martin_09   DOOR_SRV_B\n2009-11-09 21:42:04  BADGE_GRANTED  c.bennett   DOOR_SRV_B\n2009-11-09 22:45:19  REMOTE_LOCK    v.krell     DOOR_SRV_B\n2009-11-09 23:00:00  BADGE_REVOKED  martin_09   HR_SYNC_OVERRIDE"
+        }
+      ]
+    }
+  ]
+}

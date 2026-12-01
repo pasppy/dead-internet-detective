@@ -1,0 +1,351 @@
+{
+  "id": 1,
+  "title": "The Disappeared Website",
+  "difficulty": "Easy",
+  "shortSummary": "An anonymous tip leads to a 2009 snapshot of nexus-systems.local. Inspect the pages, employee directory, and HTML source code.",
+  "intro": "2026-12-01 // CASE INTAKE\n\nYou received an anonymous encrypted archive pointing to an abandoned domain: nexus-systems.local.\n\nNEXUS SYSTEMS officially ceased operations in November 2009. Yet network telemetry indicates its subnet kept communicating months afterward.\n\nBegin by inspecting nexus-systems.local in the Browser, reading your Inbox in Mail, and examining the site's HTML source code.",
+  "conclusion": "Confirmed: Martin Hayes (username: martin_09, Lead Systems Architect in Systems Engineering) originally authored nexus-systems.local.\n\nNotice how his profile mentions he vanished from active company directories right before the November 14 shutdown. Next, open Mail and the company forum to reconstruct his final days.",
+  "objectives": [
+    {
+      "id": "ch1_obj_home",
+      "label": "Explore the archived homepage (nexus-systems.local)",
+      "trigger": { "type": "visit_page", "target": "nexus-systems.local" }
+    },
+    {
+      "id": "ch1_obj_about",
+      "label": "Read the company's About page",
+      "trigger": { "type": "visit_page", "target": "nexus-systems.local/about" }
+    },
+    {
+      "id": "ch1_obj_dir",
+      "label": "Discover the employee directory",
+      "trigger": { "type": "visit_page", "target": "nexus-systems.local/employees" }
+    },
+    {
+      "id": "ch1_obj_contact",
+      "label": "Locate the old company contact email & anonymous tip",
+      "trigger": { "type": "visit_page", "target": "nexus-systems.local/contact" }
+    },
+    {
+      "id": "ch1_obj_source",
+      "label": "Inspect the homepage HTML source code",
+      "trigger": { "type": "view_source", "target": "nexus-systems.local" }
+    },
+    {
+      "id": "ch1_obj_hidden",
+      "label": "Uncover the hidden message inside the HTML comment",
+      "trigger": { "type": "discover_evidence", "target": "ev_ch1_hidden_msg" }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_ch1_homepage",
+      "title": "Archived Homepage",
+      "category": "WEB",
+      "timestamp": "2009-11-12",
+      "summary": "Cached front page of nexus-systems.local advertising distributed archival & memory software.",
+      "details": "NEXUS SYSTEMS INC. specialized in low-latency archival storage and conversational indexing systems before closing in November 2009."
+    },
+    {
+      "id": "ev_ch1_directory",
+      "title": "Employee Directory",
+      "category": "WEB",
+      "timestamp": "2009-11-01",
+      "summary": "Cached staff roster listing Pendelton, Vance, Krell, Bennett, and legacy entry martin_09.",
+      "details": "Key staff: Arthur Pendelton (CEO), Elena Vance (VP Operations), Victor Krell (NetOps), Claire Bennett (QA), Martin Hayes (martin_09 - Systems Engineering)."
+    },
+    {
+      "id": "ev_ch1_source",
+      "title": "Homepage HTML Source",
+      "category": "CODE",
+      "timestamp": "2009-10-28",
+      "summary": "Raw HTML markup recovered from nexus-systems.local containing developer metadata.",
+      "details": "Meta tags show build revision 2.4.1 compiled on internal workstation SYS-ENG-04."
+    },
+    {
+      "id": "ev_ch1_hidden_msg",
+      "title": "Hidden HTML Comment",
+      "category": "CLUE",
+      "timestamp": "2009-11-08",
+      "summary": "Comment left in index.html: 'user: martin_09 // original site author: Martin Hayes'.",
+      "details": "Exact HTML comment: <!-- user: martin_09 | original site author: Martin Hayes | if this mirror survives, check /employees/martin_09 -->"
+    },
+    {
+      "id": "ev_ch1_martin_profile",
+      "title": "Martin's Employee Profile",
+      "category": "PROFILE",
+      "timestamp": "2009-11-01",
+      "summary": "Profile for martin_09 (Martin Hayes), Lead Systems Architect in Systems Engineering.",
+      "details": "Account: martin_09 | Email: m.hayes@nexus-systems.local | Department: Systems Engineering | Status: Record Flagged for Removal."
+    },
+    {
+      "id": "ev_ch1_bonus_canary",
+      "title": "Bonus: Canary Seed Tag",
+      "category": "BONUS",
+      "bonus": true,
+      "timestamp": "2009-11-09",
+      "summary": "Hidden canary reference found in About page source pointing to Claire Bennett's backup status page.",
+      "details": "In nexus-systems.local/about source: <!-- CANARY_SEED: C.BENNETT + M.HAYES // mirror /status-2009 -->. Visiting /status-2009 logs a joint checksum."
+    }
+  ],
+  "evidenceConnections": [
+    {
+      "from": "ev_ch1_source",
+      "to": "ev_ch1_hidden_msg",
+      "label": "Source -> Comment",
+      "insight": "Inspecting the homepage markup revealed the hidden comment referencing user: martin_09."
+    },
+    {
+      "from": "ev_ch1_hidden_msg",
+      "to": "ev_ch1_martin_profile",
+      "label": "martin_09 -> Martin Hayes",
+      "insight": "The HTML comment ties account martin_09 directly to Lead Architect Martin Hayes in Systems Engineering."
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "ch1_dept",
+      "type": "text",
+      "prompt": "Find the profile for account 'martin_09'. Which department did Martin belong to?",
+      "placeholder": "e.g., Department name",
+      "acceptedAnswers": ["Systems Engineering", "Systems Engineering Department"],
+      "successMessage": "Verified: Martin Hayes (martin_09) led the Systems Engineering department.",
+      "errorMessage": "Not quite. Look up martin_09 in the Employee Directory and open his profile.",
+      "hints": [
+        "Open the Employee Directory link on nexus-systems.local and search for martin_09.",
+        "Open Martin Hayes's full employee profile page at nexus-systems.local/employees/martin_09.",
+        "Look at the 'Department' line listed in Martin's profile card."
+      ]
+    },
+    {
+      "id": "ch1_creator",
+      "isFinal": true,
+      "type": "text",
+      "prompt": "Final Deduction: Who originally created the NEXUS SYSTEMS website?",
+      "placeholder": "Full name or username",
+      "acceptedAnswers": ["Martin Hayes", "martin_09", "M. Hayes", "Hayes"],
+      "successMessage": "Case Confirmed: Martin Hayes (martin_09) originally authored nexus-systems.local.",
+      "errorMessage": "Check the HTML source code comment on the homepage and match the username to the Employee Directory.",
+      "hints": [
+        "Use the 'Inspect Source' button in the Browser while viewing nexus-systems.local.",
+        "Look for highlighted HTML comments (<!-- ... -->) near the top or bottom of index.html.",
+        "The comment names 'user: martin_09' and identifies the original author in the Employee Directory."
+      ]
+    }
+  ],
+  "browserPages": {
+    "nexus-systems.local": {
+      "bookmark": "Nexus Home",
+      "siteName": "NEXUS SYSTEMS INC.",
+      "siteTagline": "Resilient Digital Memory & Archival Clusters",
+      "snapshotDate": "2009-11-12",
+      "title": "Welcome to NEXUS SYSTEMS",
+      "subtitle": "Archiving the Human Record Since 2001",
+      "autoEvidenceId": "ev_ch1_homepage",
+      "sourceEvidenceId": "ev_ch1_hidden_msg",
+      "navLinks": [
+        { "label": "Home", "url": "nexus-systems.local" },
+        { "label": "About Us", "url": "nexus-systems.local/about" },
+        { "label": "Employees", "url": "nexus-systems.local/employees" },
+        { "label": "Contact", "url": "nexus-systems.local/contact" }
+      ],
+      "noticeBanner": "NOTICE (Nov 2009): Scheduled infrastructure maintenance is underway across primary relay nodes.",
+      "sections": [
+        {
+          "heading": "Enterprise Conversation Archiving",
+          "body": "NEXUS SYSTEMS builds fault-tolerant indexing engines for organizations that cannot afford to lose institutional memory.\n\nOur flagship 2009 platform connects distributed mail archives, team forums, and verifiable checksums into a single offline-capable vault."
+        },
+        {
+          "heading": "Quick Links",
+          "body": "Explore our corporate overview, inspect our engineering staff directory, or reach our archive desk.",
+          "link": { "label": "View Employee Directory", "url": "nexus-systems.local/employees" }
+        }
+      ],
+      "sourceCode": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\">\n<html>\n<head>\n  <title>NEXUS SYSTEMS INC. - Home</title>\n  <meta name=\"generator\" content=\"NexusWebBuild 2.4\">\n  <meta name=\"workstation\" content=\"SYS-ENG-04\">\n</head>\n<body>\n  <!-- user: martin_09 | original site author: Martin Hayes -->\n  <!-- If you are reading this mirror after 2009, look up /employees/martin_09 -->\n  <div id=\"banner\">NEXUS SYSTEMS INC.</div>\n  <div id=\"content\">\n    <h1>Welcome to NEXUS SYSTEMS</h1>\n    <p>Archiving the Human Record Since 2001.</p>\n  </div>\n</body>\n</html>"
+    },
+    "nexus-systems.local/about": {
+      "bookmark": "About Nexus",
+      "siteName": "NEXUS SYSTEMS INC.",
+      "snapshotDate": "2009-11-12",
+      "title": "About NEXUS SYSTEMS",
+      "subtitle": "Corporate History & Mission",
+      "sourceEvidenceId": "ev_ch1_bonus_canary",
+      "navLinks": [
+        { "label": "Home", "url": "nexus-systems.local" },
+        { "label": "About Us", "url": "nexus-systems.local/about" },
+        { "label": "Employees", "url": "nexus-systems.local/employees" },
+        { "label": "Contact", "url": "nexus-systems.local/contact" }
+      ],
+      "sections": [
+        {
+          "heading": "Founded in 2001",
+          "body": "Founded by Dr. Arthur Pendelton, NEXUS SYSTEMS grew from a three-person academic database lab into a specialized archival software vendor serving regional hospitals, libraries, and engineering firms."
+        },
+        {
+          "heading": "2009 Restructuring",
+          "body": "In late 2009, executive operations transitioned under VP Elena Vance while core platform development remained anchored by our Systems Engineering team.\n\nFor press or archival inquiries, contact: contact@nexus-systems.local"
+        }
+      ],
+      "sourceCode": "<html>\n<head>\n  <title>About NEXUS SYSTEMS</title>\n  <!-- CANARY_SEED: C.BENNETT + M.HAYES -->\n  <!-- Optional diagnostic page cached at nexus-systems.local/status-2009 -->\n</head>\n<body>\n  <h1>About NEXUS SYSTEMS</h1>\n  <p>Contact: contact@nexus-systems.local</p>\n</body>\n</html>"
+    },
+    "nexus-systems.local/employees": {
+      "bookmark": "Directory",
+      "siteName": "NEXUS SYSTEMS INC.",
+      "snapshotDate": "2009-11-01",
+      "title": "Corporate Employee Directory",
+      "subtitle": "Cached Snapshot Prior to November Purge",
+      "autoEvidenceId": "ev_ch1_directory",
+      "navLinks": [
+        { "label": "Home", "url": "nexus-systems.local" },
+        { "label": "About Us", "url": "nexus-systems.local/about" },
+        { "label": "Employees", "url": "nexus-systems.local/employees" },
+        { "label": "Contact", "url": "nexus-systems.local/contact" }
+      ],
+      "employees": [
+        {
+          "username": "a.pendelton",
+          "name": "Dr. Arthur Pendelton",
+          "department": "Executive",
+          "role": "Founder & CEO",
+          "status": "Medical Leave (Oct 2009)"
+        },
+        {
+          "username": "e.vance",
+          "name": "Elena Vance",
+          "department": "Executive",
+          "role": "VP of Operations",
+          "status": "Active"
+        },
+        {
+          "username": "v.krell",
+          "name": "Victor Krell",
+          "department": "Infrastructure",
+          "role": "Head of Network Operations",
+          "status": "Active"
+        },
+        {
+          "username": "c.bennett",
+          "name": "Claire Bennett",
+          "department": "Quality Assurance",
+          "role": "QA & Documentation Lead",
+          "status": "Active"
+        },
+        {
+          "username": "martin_09",
+          "name": "Martin Hayes",
+          "department": "Systems Engineering",
+          "role": "Lead Systems Architect",
+          "profileUrl": "nexus-systems.local/employees/martin_09"
+        }
+      ],
+      "sourceCode": "<html>\n<head><title>Employee Directory</title></head>\n<body>\n  <!-- Cache captured 2009-11-01 before automated HR purge -->\n  <table>\n    <tr><td>martin_09</td><td>Martin Hayes</td><td>Systems Engineering</td></tr>\n  </table>\n</body>\n</html>"
+    },
+    "nexus-systems.local/employees/martin_09": {
+      "siteName": "NEXUS SYSTEMS INC.",
+      "snapshotDate": "2009-11-01",
+      "title": "Staff Profile: Martin Hayes (martin_09)",
+      "subtitle": "Employee ID: NX-004 // Cached Record",
+      "autoEvidenceId": "ev_ch1_martin_profile",
+      "navLinks": [
+        { "label": "Home", "url": "nexus-systems.local" },
+        { "label": "About Us", "url": "nexus-systems.local/about" },
+        { "label": "Employees", "url": "nexus-systems.local/employees" },
+        { "label": "Contact", "url": "nexus-systems.local/contact" }
+      ],
+      "sections": [
+        {
+          "heading": "Personnel Record",
+          "code": "Username:    martin_09\nFull Name:   Martin Hayes\nDepartment:  Systems Engineering\nTitle:       Lead Systems Architect\nEmail:       m.hayes@nexus-systems.local\nWorkstation: SYS-ENG-04\nJoined:      2002-04-15\nNotes:       Original author of nexus-systems.local web portal and NexusCore v1."
+        }
+      ],
+      "sourceCode": "<html>\n<head><title>Profile: martin_09</title></head>\n<body>\n  <pre>Username: martin_09 | Department: Systems Engineering | Role: Lead Systems Architect</pre>\n</body>\n</html>"
+    },
+    "nexus-systems.local/contact": {
+      "siteName": "NEXUS SYSTEMS INC.",
+      "snapshotDate": "2009-11-12",
+      "title": "Contact NEXUS SYSTEMS",
+      "subtitle": "Offices & Electronic Mail",
+      "navLinks": [
+        { "label": "Home", "url": "nexus-systems.local" },
+        { "label": "About Us", "url": "nexus-systems.local/about" },
+        { "label": "Employees", "url": "nexus-systems.local/employees" },
+        { "label": "Contact", "url": "nexus-systems.local/contact" }
+      ],
+      "sections": [
+        {
+          "heading": "General & Archival Support",
+          "code": "General Inquiries:  contact@nexus-systems.local\nNetwork Operations: noc@nexus-systems.local\nAddress:            410 Alder Creek Tech Park, Suite 200"
+        },
+        {
+          "heading": "Website Maintenance",
+          "body": "Public web infrastructure maintained by Systems Engineering. Direct technical feedback to the site author via internal directory."
+        }
+      ],
+      "sourceCode": "<html><body><p>General Inquiries: contact@nexus-systems.local</p></body></html>"
+    },
+    "nexus-systems.local/status-2009": {
+      "siteName": "NEXUS DIAGNOSTICS",
+      "snapshotDate": "2009-11-09",
+      "title": "Canary Status Mirror // 2009-11-09",
+      "subtitle": "Unlisted QA Diagnostic Endpoint",
+      "autoEvidenceId": "ev_ch1_bonus_canary",
+      "navLinks": [
+        { "label": "Home", "url": "nexus-systems.local" },
+        { "label": "About Us", "url": "nexus-systems.local/about" }
+      ],
+      "sections": [
+        {
+          "heading": "Joint Canary Checksum",
+          "code": "CANARY_PAIR: martin_09 + c.bennett\nCREATED:     2009-11-09 19:05 UTC\nMESSAGE:     If either of us goes offline without warning, preserve the snapshot."
+        }
+      ],
+      "sourceCode": "<!-- CANARY_PAIR: martin_09 + c.bennett | 2009-11-09 19:05 UTC -->"
+    }
+  },
+  "emails": [
+    {
+      "id": "mail_ch1_anon",
+      "folder": "inbox",
+      "fromName": "Anonymous Relay",
+      "from": "relay_unknown@onion-drop.invalid",
+      "to": "investigator@local.case",
+      "subject": "Start at nexus-systems.local — They said it died in 2009",
+      "timestamp": "2026-12-01 03:14 UTC",
+      "headers": "X-Origin-Hash: M09-CANARY-DROP",
+      "body": "Investigator,\n\nI mounted the 2009 mirror of nexus-systems.local into your local sandbox.\n\nEveryone believes NEXUS SYSTEMS shut down cleanly in November 2009. Check who built the website first—and inspect the HTML source. Do not trust the official timeline.\n\nLook closely at everything that survived."
+    }
+  ],
+  "filesystem": {
+    "srv": {
+      "type": "dir",
+      "name": "srv",
+      "children": {
+        "nexus": {
+          "type": "dir",
+          "name": "nexus",
+          "children": {
+            "public_html": {
+              "type": "dir",
+              "name": "public_html",
+              "modified": "2009-11-12 09:00",
+              "children": {
+                "index.html": {
+                  "type": "file",
+                  "name": "index.html",
+                  "kind": "code",
+                  "size": "1.1 KB",
+                  "owner": "martin_09",
+                  "permissions": "-rw-r--r--",
+                  "modified": "2009-11-08 17:42",
+                  "evidenceId": "ev_ch1_source",
+                  "autoEvidenceId": "ev_ch1_hidden_msg",
+                  "content": "<!-- user: martin_09 | original site author: Martin Hayes -->\n<html>\n  <head><title>NEXUS SYSTEMS INC.</title></head>\n  <body>Welcome to NEXUS SYSTEMS</body>\n</html>"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
