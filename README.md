@@ -42,3 +42,10 @@ Open the local URL printed by Vite in your browser.
 - **Evidence Board**: Draggable evidence cards with interactive connection linking and relationship validation.
 - **Investigation Notebook**: Persistent field notes, open questions tracker, chapter objectives checklist, and an offline **Hex / Base64 Forensic Decoder**.
 - **5 Chapters & 4 Endings**: Progressive chapter unlocking, 3-tier non-spoilery hints, and 4 endings including a secret **Hidden Truth** ending unlocked by discovering all optional bonus clues.
+
+## Author
+
+**pasppy**
+
+- GitHub Repository: https://github.com/pasppy/dead-internet-detective
+- LinkedIn: https://www.linkedin.com/in/pasppy/

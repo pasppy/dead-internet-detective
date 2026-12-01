@@ -99,6 +99,16 @@ export function Taskbar({
                   type="button"
                   onClick={() => {
                     setStartOpen(false);
+                    onOpenMenuModal('credits');
+                  }}
+                  className="w-full text-left px-2.5 py-1.5 text-xs hover:bg-[#263834] text-[#95d5b2] cursor-pointer"
+                >
+                  Credits &amp; Author
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStartOpen(false);
                     onOpenMenuModal('main_menu');
                   }}
                   className="w-full text-left px-2.5 py-1.5 text-xs hover:bg-[#263834] text-[#e0b384] cursor-pointer"

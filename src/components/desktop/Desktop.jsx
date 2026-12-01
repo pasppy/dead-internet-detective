@@ -22,6 +22,7 @@ import { EvidenceBoard } from '../evidence/EvidenceBoard';
 import { Notebook } from '../notebook/Notebook';
 import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
+import { CreditsModal } from '../common/CreditsModal';
 import {
   getAvailableEvidence,
   getBonusEvidenceProgress,
@@ -112,6 +113,7 @@ export function Desktop({
   const [activeWindowId, setActiveWindowId] = useState('browser');
   const [caseModal, setCaseModal] = useState({ open: true, tab: 'briefing' });
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
 
   const currentChapterObj =
@@ -616,6 +618,7 @@ export function Desktop({
         onOpenCaseModal={(tab) => setCaseModal({ open: true, tab })}
         onOpenMenuModal={(mode) => {
           if (mode === 'settings') setSettingsOpen(true);
+          else if (mode === 'credits') setCreditsOpen(true);
           else if (mode === 'main_menu') onReturnToMenu();
         }}
       />
@@ -698,6 +701,9 @@ export function Desktop({
           </div>
         </div>
       </Modal>
+
+      {/* Credits Modal */}
+      <CreditsModal open={creditsOpen} onClose={() => setCreditsOpen(false)} />
     </div>
   );
 }

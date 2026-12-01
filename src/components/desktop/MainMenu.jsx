@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
+import { AuthorFooterBar, CreditsModal } from '../common/CreditsModal';
 
 export function MainMenu({
   hasSavedProgress,
@@ -145,6 +146,8 @@ export function MainMenu({
             )}
           </div>
         </div>
+
+        <AuthorFooterBar />
       </div>
 
       {/* Case Files Modal */}
@@ -232,23 +235,7 @@ export function MainMenu({
       </Modal>
 
       {/* Credits Modal */}
-      <Modal
-        open={modalMode === 'credits'}
-        onClose={() => setModalMode(null)}
-        title="CREDITS // DEAD INTERNET DETECTIVE"
-      >
-        <div className="space-y-3 text-xs leading-relaxed text-[#c6d6ce]">
-          <p className="font-bold text-[#95d5b2] text-sm">Dead Internet Detective</p>
-          <p>
-            A browser-based digital archaeology mystery built with React, Vite, Tailwind CSS,
-            Lucide icons, procedural Web Audio synthesis, and LocalStorage persistence.
-          </p>
-          <p className="text-[#94a89f]">
-            All websites, emails, servers, logs, and organizations in this game are fictional and
-            execute purely inside a client-side sandbox.
-          </p>
-        </div>
-      </Modal>
+      <CreditsModal open={modalMode === 'credits'} onClose={() => setModalMode(null)} />
 
       {/* Reset / New Confirmation Modal */}
       <Modal
